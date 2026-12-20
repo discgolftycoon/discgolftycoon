@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Back to the game · Stokely Disc Golf Tycoon</title>
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<header>
+<a class="name" href="/">Stokely Disc Golf Tycoon</a>
+</header>
+<main>
+<h1>Back to the game</h1>
+<p id="say">Taking you back to Stokely Disc Golf Tycoon.</p>
+<p><a id="go" class="soon" href="#" hidden>Return to the game</a></p>
+<p>This page only hands the result of your sign-in back to the game on your phone. It keeps nothing and sends nothing anywhere else.</p>
+</main>
+<script>
+(function () {
+  // Google returns the sign-in result after the # in this page's address. That part of an address is never
+  // sent to a web server. This script passes it to the game on this phone and then clears it from the address.
+  var parts = new URLSearchParams(location.hash.replace(/^#/, ''));
+  var out = new URLSearchParams();
+  ['id_token', 'state', 'error'].forEach(function (k) { if (parts.get(k)) out.set(k, parts.get(k)); });
+  var say = document.getElementById('say'), go = document.getElementById('go');
+  if (!out.toString()) { say.textContent = 'Nothing to hand back. Please start the sign-in again from the game.'; return; }
+  var link = 'com.stokely.discgolftycoon://signin?' + out.toString();
+  history.replaceState(null, '', location.pathname);
+  go.href = link;
+  go.hidden = false;
+  location.href = link;
+})();
+</script>
+</body>
+</html>
